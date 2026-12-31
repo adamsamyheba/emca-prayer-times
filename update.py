@@ -3,10 +3,10 @@
 
 python3 update.py            read the website (what GitHub runs every day)
 python3 update.py --offline  use the saved copies in data/
-Broken data is never published: the last good calendar stays online and the run
-is marked failed. Odd-looking jama'ah times are published as "(to confirm)".
+If the website is down or looks wrong, that month's saved copy in data/ is used
+and the run is marked failed so GitHub emails the owner. Odd-looking jama'ah times are published as "(to confirm)".
 """
-import calendar, re, sys, urllib.request
+import calendar, json, re, sys, time, urllib.request
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -26,6 +26,7 @@ RAMADAN_CONFIRMED = set()            # e.g. {2027}
 # The site's Isha jama'ah jumps in mid-February, close to when Ramadan 2026 began.
 ISHA_TO_CONFIRM = (date(2027, 2, 14), date(2027, 3, 28))
 DAYS_AHEAD = 60
+RETRY_WAIT = 20                      # seconds between tries if the website is slow
 # -------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent
@@ -34,6 +35,7 @@ LONDON, UTC = ZoneInfo("Europe/London"), ZoneInfo("UTC")
 COLS = ["fajr", "fajr_j", "sunrise", "dhuhr", "dhuhr_j", "asr", "asr_j",
         "maghrib", "maghrib_j", "isha", "isha_j"]
 BEGINS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"]
+SUN = ["sunrise", "dhuhr", "maghrib"]   # set by the sun, so a given date barely changes
 JAMAAH = ["fajr_j", "dhuhr_j", "asr_j", "isha_j"]
 NAMES = [("fajr", "Fajr"), ("dhuhr", "Dhuhr"), ("asr", "Asr"),
          ("maghrib", "Maghrib"), ("isha", "Isha")]
@@ -179,21 +181,49 @@ def fetch(year, month):
     req = urllib.request.Request(
         f"{SITE}?showdate={year}-{month:02d}-{last:02d}",
         headers={"User-Agent": "Mozilla/5.0 (EMCA prayer calendar updater)"})
-    with urllib.request.urlopen(req, timeout=40) as r:
-        return r.read().decode("utf-8", "replace")
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return r.read().decode("utf-8", "replace")
+        except OSError:
+            if attempt == 2:
+                raise
+            time.sleep(RETRY_WAIT)
 
 
-def load(year, month, offline):
+def same_sun(new, old, month):
+    """Refuse a table for another place or date. An hour's shift is allowed only
+    in March and October, when the mosque may correct its clock change."""
+    for d in new:
+        for c in SUN:
+            if d in old:
+                gap = abs(new[d][c] - old[d][c])
+                if gap > 6 and not (month in (3, 10) and 54 <= gap <= 66):
+                    raise ValueError(f"day {d} {c} moved {gap} minutes from the saved copy")
+
+
+def load(year, month, offline, problems=None):
     f = ROOT / "data" / f"{year}-{month:02d}.txt"
-    rows = parse_text(f.read_text()) if offline else parse_html(fetch(year, month), year, month)
-    extra = []
-    if month == 2 and calendar.isleap(year) and 28 in rows and 29 not in rows:
-        rows[29] = dict(rows[28])    # the reused table has no 29 February
-        extra = [date(year, 2, 29)]
-    check(rows, year, month)
+    saved = parse_text(f.read_text()) if f.exists() else {}
+    rows, extra = {}, []
     if not offline:
-        f.write_text("".join(f"{d:02d} " + " ".join(hhmm(rows[d][c]) for c in COLS) + "\n"
-                             for d in sorted(rows)))
+        try:
+            rows = parse_html(fetch(year, month), year, month)
+            if month == 2 and calendar.isleap(year) and 28 in rows and 29 not in rows:
+                rows[29] = dict(rows[28])    # a reused table may have no 29 February
+                extra = [date(year, 2, 29)]
+            check(rows, year, month)
+            same_sun(rows, saved, month)
+            f.write_text("".join(f"{d:02d} " + " ".join(hhmm(rows[d][c]) for c in COLS) + "\n"
+                                 for d in sorted(rows)))
+        except Exception as e:
+            if not saved or problems is None:
+                raise
+            problems.append(f"{year}-{month:02d} used the saved copy: {e}")
+            rows, extra = {}, []
+    if not rows:
+        rows = saved
+        check(rows, year, month)
     odd = odd_jamaah(rows)
     fixed = fix_clocks(rows, year, month) + extra
     check(rows, year, month)
@@ -270,10 +300,10 @@ def main(argv):
     offline = "--offline" in argv
     today = datetime.now(LONDON).date()
     end = today + timedelta(days=DAYS_AHEAD)
-    days, fixed, problem, y, m = {}, [], None, today.year, today.month
+    days, fixed, problems, problem, y, m = {}, [], [], None, today.year, today.month
     while (y, m) <= (end.year, end.month):
         try:
-            got, f = load(y, m, offline)
+            got, f = load(y, m, offline, problems)
         except Exception as e:
             if not days:
                 raise
@@ -287,7 +317,11 @@ def main(argv):
         raise ValueError(f"only {len(days)} good days. {problem}")
     (ROOT / "docs" / "prayer.ics").write_bytes(build(days, fixed, today).encode())
     print(f"Wrote {len(days)} days, {today} to {end}. Adjusted: {[str(d) for d in fixed]}")
-    if problem:       # the shorter calendar is saved; exit red so someone looks
+    (ROOT / "docs" / "status.json").write_text(json.dumps(
+        {"checked": datetime.now(UTC).isoformat(timespec="minutes"),
+         "ok": not (problems or problem)}) + "\n")
+    problem = "; ".join(problems + ([problem] if problem else []))
+    if problem:       # the calendar is saved; exit red so someone looks
         sys.exit(problem)
 
 

@@ -32,4 +32,30 @@ class T(unittest.TestCase):
         m = march(); self.assertEqual(u.odd_jamaah(m), set())
         m[9]["isha_j"] = 1380
         self.assertEqual(u.odd_jamaah(m), {(9, "isha")})
+    def test_falls_back_to_saved_copy(self):
+        u.RETRY_WAIT = 0
+        real = u.fetch
+        saved = u.parse_text((u.ROOT / "data" / "2027-01.txt").read_text())
+        def page(rows): return "Prayer Times for January<table>" + "".join(
+            f"<tr><td>{d:02d}</td>" + "".join(f"<td>{u.hhmm(r[c])}</td>" for c in u.COLS) + "</tr>"
+            for d, r in rows.items()) + "</table>"
+        shifted = {d: {c: v + 20 for c, v in r.items()} for d, r in saved.items()}
+        def down(*a): raise OSError("down")
+        try:
+            for bad in (down, lambda *a: "<html>Maintenance</html>", lambda *a: page(shifted)):
+                u.fetch, problems = bad, []
+                days, _ = u.load(2027, 1, False, problems)
+                self.assertEqual((len(days), len(problems)), (31, 1))
+                self.assertEqual(days[date(2027, 1, 1)]["maghrib"], saved[1]["maghrib"])
+            u.fetch, problems = (lambda *a: page(saved)), []
+            u.load(2027, 1, False, problems); self.assertEqual(problems, [])
+        finally:
+            u.fetch = real
+    def test_every_day_of_the_year_builds(self):
+        days, fixed = {}, []
+        for m in range(1, 13):
+            d, f = u.load(2027, m, True); days |= d; fixed += f
+        self.assertEqual((len(days), len(fixed)), (365, 7))
+        self.assertEqual(u.build(days, fixed, date(2027, 1, 1)).count("BEGIN:VEVENT"),
+                         365 * 5 + sum(d.weekday() == 4 and not (date(2027, 3, 28) <= d < date(2027, 10, 31)) for d in days))
 if __name__ == "__main__": unittest.main()

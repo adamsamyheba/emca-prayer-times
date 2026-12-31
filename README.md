@@ -23,7 +23,7 @@ Times marked "(to confirm)" still need checking with the mosque. Summer Jummah t
 
 ## How it works
 
-The calendar is designed to check https://emca.org.uk/prayer-time/ twice a day and update itself. If the website can't be read, the last good version stays online.
+The calendar is designed to check https://emca.org.uk/prayer-time/ twice a day and update itself. If the website can't be read or looks wrong, saved times are used and the project owner is alerted.
 
 Changes can take a day or more to reach your calendar, so check with the mosque for last-minute changes.
 
