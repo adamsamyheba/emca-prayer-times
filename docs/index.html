@@ -1,59 +1,121 @@
 <!DOCTYPE html>
-<html lang="en-GB" data-theme="soft"><head><meta charset="utf-8">
+<html lang="en-GB"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5b58">
 <title>EMCA Prayer Times</title>
+<meta name="description" content="Jama'ah and Jummah times for Al-Nagashi Masjid (EMCA), in your calendar.">
+<meta property="og:title" content="EMCA Prayer Times">
+<meta property="og:description" content="Jama'ah and Jummah times for Al-Nagashi Masjid, in your calendar. Unofficial test version.">
 <style>
-/* To change the live colours, set data-theme on the html tag above. */
-:root{--bg:#fbfbf8;--ink:#1b2420;--soft:#56615b;--main:#1f6f77;--on:#fff;--dot:#42abb5}
-[data-theme=emca]{--bg:#f3fbfb;--ink:#0a2f2e;--soft:#4a6463;--main:#0b5b58;--on:#fff;--dot:#07b0bc}
-[data-theme=green]{--bg:#0b5b58;--ink:#fff;--soft:#cfe6e4;--main:#fff;--on:#0b5b58;--dot:#0b5b58}
-[data-theme=night]{--bg:#0d1b2a;--ink:#f1f5f7;--soft:#a9b9c4;--main:#4fd1da;--on:#0d1b2a;--dot:#2b5c8a}
-[data-theme=sand]{--bg:#faf4e8;--ink:#33281a;--soft:#6b5b45;--main:#8a5a14;--on:#fff;--dot:#c08a2e}
-body{font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:0 auto;padding:2rem 1.25rem;color:var(--ink)}
-html{background:var(--bg)}
-h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.1rem;margin:2rem 0 .5rem}
-a{color:var(--main)}
-.b{display:block;width:100%;box-sizing:border-box;padding:.9rem 1rem;margin:.6rem 0;border:1px solid var(--main);border-radius:10px;color:var(--main);background:none;text-decoration:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
-.b:focus-visible,#try button:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
-#apple{background:var(--main);color:var(--on)}.n{color:var(--soft);font-size:.93rem}code{word-break:break-all}
-#old{border:1px solid currentColor;border-radius:10px;padding:.75rem 1rem;font-weight:600}
-#try{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.5rem}
-#try button{font:inherit;font-size:.9rem;min-height:44px;padding:0 .9rem;border-radius:10px;border:1px solid var(--main);background:none;color:var(--main);cursor:pointer}
-#try button[aria-pressed=true]{background:var(--main);color:var(--on)}
-[hidden]{display:none!important}
+:root{--deep:#0b5b58;--teal:#07b0bc;--tint:#e3f6f7;--page:#f3fbfb;--ink:#0a2f2e;--soft:#47615f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+.in{max-width:34rem;margin:0 auto;padding:0 1.25rem}
+header{background:var(--deep);color:#fff;padding:2.25rem 0 5.5rem}
+h1{font-size:2.1rem;line-height:1.12;letter-spacing:-.02em;margin:0 0 .75rem;text-wrap:balance}
+header p{margin:0;color:#d5eceb}
+h2{font-size:1.3rem;line-height:1.25;margin:2.5rem 0 .75rem}
+#today{background:#fff;border-radius:14px;margin-top:-3.5rem;padding:1.1rem 1.1rem .6rem;box-shadow:0 6px 24px rgba(11,91,88,.14)}
+#day{font-weight:700;margin:0 .6rem .4rem}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .6rem;text-align:right;font-weight:400}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--soft);font-size:.88rem;padding-top:0}
+tbody th,td:last-child{font-weight:650}
+tr.next>*{background:var(--tint)}tr.next>:first-child{border-radius:8px 0 0 8px}tr.next>:last-child{border-radius:0 8px 8px 0}
+.next th::after{content:"Next";margin-left:.5rem;font-size:.8rem;font-weight:600;color:var(--deep)}
+.n{color:var(--soft);font-size:.94rem}
+#today .n{margin:.4rem .6rem}
+fieldset{border:0;padding:0;margin:0 0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+legend{padding:0;margin-bottom:.5rem}
+label{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.5rem .9rem;border:1px solid #9cc5c3;border-radius:10px;background:#fff;cursor:pointer}
+label:has(:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);font-weight:650}
+input{accent-color:var(--deep);width:1.15rem;height:1.15rem;margin:0}
+#apps{display:flex;flex-direction:column;gap:.6rem}
+.b{display:block;width:100%;padding:.85rem 1rem;border:1px solid var(--deep);border-radius:10px;color:var(--deep);background:#fff;text-decoration:none;font:inherit;font-weight:650;text-align:left;cursor:pointer}
+.b small{display:block;font-size:.88rem;font-weight:400}
+.b.main{background:var(--deep);color:#fff;order:-1}
+a{color:var(--deep)}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+code{display:block;word-break:break-all;margin-top:.6rem;font-size:.86rem;color:var(--soft)}
+details{border-top:1px solid #c5dedd}details:last-of-type{border-bottom:1px solid #c5dedd}
+summary{padding:.85rem 0;font-weight:650;cursor:pointer}details p{margin:0 0 1rem}
+#old{background:#fff4d6;color:#4d3800;border-radius:10px;padding:.75rem 1rem;font-weight:600}
+footer{padding:1.5rem 0 3rem}
+@media(max-width:350px){fieldset{grid-template-columns:1fr}}
 </style></head><body>
-<div id="try" hidden></div>
-<h1>EMCA Prayer Times</h1>
-<p>Jama'ah and Jummah times for Al-Nagashi Masjid. Subscribe once and they stay up to date in your calendar.</p>
-<p class="n"><strong>Unofficial test version.</strong> Not published by EMCA. Always check the mosque's own timetable.</p>
+<header><div class="in">
+<h1>EMCA Prayer Times in your calendar</h1>
+<p>Jama'ah and Jummah times for Al-Nagashi Masjid. Subscribe once and they update from the mosque's website.</p>
+</div></header>
+<main class="in">
+<section id="today" hidden>
+<p id="day"></p>
+<table><thead><tr><th scope="col">Prayer</th><th scope="col">Begins</th><th scope="col">Jama'ah</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="n" id="note" hidden></p>
+</section>
 <p id="old" role="status" hidden></p>
-<a class="b" id="apple" href="webcal://adamsamyheba.github.io/emca-prayer-times/prayer.ics">Apple Calendar</a>
-<a class="b" id="google" href="prayer.ics">Google Calendar (use a computer)</a>
-<a class="b" id="outlook" href="prayer.ics">Outlook.com</a>
-<button class="b" id="copy">Copy link for Yahoo and other apps</button>
-<p class="n" id="link"></p>
-<h2>Good to know</h2>
-<p class="n">On Android, open this page on a computer and add it to Google Calendar there. It then appears on your phone. In Yahoo Calendar, choose Follow Other Calendars and paste the link.</p>
-<p class="n">Changes can take a day or more to reach your calendar, so check with the mosque for last-minute changes.</p>
-<p class="n"><a href="prayer.ics" download>Download a fixed copy</a> (60 days, will not update).</p>
-<p class="n" id="checked"></p>
+<p class="n"><strong>Unofficial test version.</strong> Not published by EMCA. Always check the mosque's own timetable.</p>
+
+<h2>Add it to your calendar</h2>
+<fieldset><legend>Which times do you want?</legend>
+<label><input type="radio" name="feed" value="prayer.ics" checked>All prayers</label>
+<label><input type="radio" name="feed" value="jummah.ics">Jummah only</label>
+</fieldset>
+<p id="android" hidden>Google only lets you subscribe on a computer. Send this page to yourself, open it on a computer and choose Google Calendar. The times will then appear on your phone.</p>
+<div id="apps">
+<a class="b main" id="apple" href="webcal://adamsamyheba.github.io/emca-prayer-times/prayer.ics">Apple Calendar<small>iPhone, iPad or Mac</small></a>
+<a class="b" id="google" href="prayer.ics">Google Calendar<small>Set up on a computer, then see it on your phone</small></a>
+<a class="b" id="outlook" href="prayer.ics">Outlook.com<small>Personal accounts</small></a>
+<button class="b" id="copy" type="button"><span id="ct">Copy the link</span><small>For Yahoo and other calendar apps</small></button>
+</div>
+<code id="link"></code>
+
+<h2>Common questions</h2>
+<details><summary>Will it clutter my calendar?</summary><p>It's added as a separate calendar, so you can hide it whenever you like. If you only want Fridays, choose Jummah only.</p></details>
+<details><summary>What happens when the times change?</summary><p>The website is checked twice a day. Your calendar app decides when to refresh, which can take a day or more. Check with the mosque for last-minute changes.</p></details>
+<details><summary>What does "(to confirm)" mean?</summary><p>That time still needs checking with the mosque, for example during Ramadan.</p></details>
+<details><summary>Will it remind me before each prayer?</summary><p>No, reminders aren't included. Some calendar apps let you add your own.</p></details>
+<details><summary>How do I add it to Yahoo?</summary><p>Copy the link, open Yahoo Calendar on a computer, choose Follow Other Calendars and paste it in.</p></details>
+<details><summary>How do I remove it?</summary><p>Unsubscribe or delete the calendar called EMCA Prayer Times (or EMCA Jummah Times) in your calendar app. Your other events aren't affected.</p></details>
+<footer class="n"><span id="checked"></span> Times from <a href="https://emca.org.uk/prayer-time/">emca.org.uk</a>. It's free, and there's nothing to download.</footer>
+</main>
 <script>
-const u=new URL('prayer.ics',location.href.split(/[?#]/)[0]).href,w=u.replace(/^https?:/,'webcal:'),e=encodeURIComponent,$=i=>document.getElementById(i);
-$('apple').href=w;
-$('google').href='https://calendar.google.com/calendar/r?cid='+e(w);
-$('outlook').href='https://outlook.live.com/calendar/0/addfromweb?url='+e(u)+'&name='+e('EMCA Prayer Times');
-$('link').innerHTML='<code></code>';$('link').firstChild.textContent=u;
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('copy').textContent='Link copied'}catch(_){$('copy').textContent='Copy the link below'}};
-fetch('status.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{
+const $=i=>document.getElementById(i),e=encodeURIComponent,base=location.href.split(/[?#]/)[0];
+function links(){
+  const f=document.querySelector('[name=feed]:checked').value,u=new URL(f,base).href,w=u.replace(/^https?:/,'webcal:');
+  $('apple').href=w;
+  $('google').href='https://calendar.google.com/calendar/r?cid='+e(w);
+  $('outlook').href='https://outlook.live.com/calendar/0/addfromweb?url='+e(u)+'&name='+e(f[0]==='j'?'EMCA Jummah Times':'EMCA Prayer Times');
+  $('link').textContent=u;$('ct').textContent='Copy the link';
+}
+document.querySelectorAll('[name=feed]').forEach(x=>x.onchange=links);links();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('ct').textContent='Link copied'}catch(_){$('ct').textContent='Copy the link below'}};
+const main=i=>{document.querySelector('.main').classList.remove('main');$(i).classList.add('main')},ua=navigator.userAgent;
+if(/Android/.test(ua)){$('android').hidden=false;main('google')}else if(/Windows|CrOS|Linux/.test(ua))main('google');
+
+const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+const lon=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',...o}).format(d);
+const key=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+let all;
+function today(){
+  const now=new Date(),hm=lon(now,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  let k=key(now),name='Today',rows=all[k]||[];
+  const at=r=>r[2]||r[1];
+  if(!rows.length||at(rows.at(-1))<hm){k=key(new Date(Date.parse(k+'T12:00Z')+864e5));name='Tomorrow';rows=all[k]||[]}
+  $('today').hidden=!rows.length;if(!rows.length)return;
+  const d=new Date(k+'T12:00Z');
+  $('day').textContent=name+', '+lon(d,{weekday:'long',day:'numeric',month:'long'});
+  const n=name==='Today'?rows.findIndex(r=>at(r)>=hm):0;
+  $('rows').replaceChildren(...rows.map((r,i)=>{
+    const t=document.createElement('tr');if(i===n)t.className='next';
+    [r[0],r[1],(r[2]||'Ask')+(r[3]?'*':'')].forEach((v,j)=>{const c=document.createElement(j?'td':'th');if(!j)c.scope='row';c.textContent=v;t.append(c)});return t}));
+  const m=[];if(rows.some(r=>r[0].startsWith('Jummah')&&r[2]))m.push('Jummah times are when the khutbah starts.');if(rows.some(r=>r[3]))m.push('* To confirm with the mosque.');
+  $('note').textContent=m.join(' ');$('note').hidden=!m.length;
+}
+get('times.json').then(t=>{all=t;today();setInterval(today,60000)}).catch(()=>{});
+get('status.json').then(s=>{
   const t=new Date(s.checked);
-  $('checked').textContent='Last checked: '+t.toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  $('checked').textContent='Last checked '+lon(t,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.';
   if(!s.ok||Date.now()-t>3*864e5){$('old').hidden=false;$('old').textContent="These times may be out of date. Please check the mosque's timetable."}
 }).catch(()=>{});
-// Colour previews: add ?colours to the address. Visitors never see this.
-const q=new URLSearchParams(location.search),T={soft:'Soft teal',emca:'EMCA brand',green:'Deep green',night:'Night',sand:'Sand'};
-if(q.has('colours')){
-  const root=document.documentElement,set=k=>{root.dataset.theme=k;for(const b of $('try').children)b.setAttribute('aria-pressed',b.dataset.k===k)};
-  for(const k in T){const b=document.createElement('button');b.textContent=T[k];b.dataset.k=k;b.onclick=()=>set(k);$('try').append(b)}
-  $('try').hidden=false;set(T[q.get('colours')]?q.get('colours'):root.dataset.theme);
-}
 </script></body></html>

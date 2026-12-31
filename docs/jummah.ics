@@ -1,0 +1,199 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//EMCA prayer calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:EMCA Jummah Times
+X-APPLE-CALENDAR-COLOR:#07B0BC
+X-WR-CALDESC:Unofficial. Times from emca.org.uk. Check with the mosque fo
+ r changes.
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:20270101-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270101T121500Z
+DTEND:20270101T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:09\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270101T130000Z
+DTEND:20270101T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:09\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270108T121500Z
+DTEND:20270108T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:12\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270108T130000Z
+DTEND:20270108T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:12\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270115T121500Z
+DTEND:20270115T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:15\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270115T130000Z
+DTEND:20270115T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:15\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270122T121500Z
+DTEND:20270122T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:17\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270122T130000Z
+DTEND:20270122T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:17\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270129T121500Z
+DTEND:20270129T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:19\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270129T130000Z
+DTEND:20270129T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:19\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270205T121500Z
+DTEND:20270205T130000Z
+SUMMARY:Jummah 1 khutbah
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:20\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270205T130000Z
+DTEND:20270205T134500Z
+SUMMARY:Jummah 2 khutbah
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:20\nUnofficial. Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270212T121500Z
+DTEND:20270212T130000Z
+SUMMARY:Jummah 1 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:20\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270212T130000Z
+DTEND:20270212T134500Z
+SUMMARY:Jummah 2 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:20\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270219T121500Z
+DTEND:20270219T130000Z
+SUMMARY:Jummah 1 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270219T130000Z
+DTEND:20270219T134500Z
+SUMMARY:Jummah 2 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226-jummah1@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270226T121500Z
+DTEND:20270226T130000Z
+SUMMARY:Jummah 1 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226-jummah2@emca-prayer-calendar
+DTSTAMP:20261231T000000Z
+DTSTART:20270226T130000Z
+DTEND:20270226T134500Z
+SUMMARY:Jummah 2 khutbah (to confirm)
+DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
+  Source: emca.org.uk
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

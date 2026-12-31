@@ -58,4 +58,11 @@ class T(unittest.TestCase):
         self.assertEqual((len(days), len(fixed)), (365, 7))
         self.assertEqual(u.build(days, fixed, date(2027, 1, 1)).count("BEGIN:VEVENT"),
                          365 * 5 + sum(d.weekday() == 4 and not (date(2027, 3, 28) <= d < date(2027, 10, 31)) for d in days))
+    def test_jummah_only_and_page_times(self):
+        days, fixed = u.load(2027, 1, True); table = {}
+        u.build(days, fixed, date(2027, 1, 1), table=table)
+        self.assertEqual([x[0] for x in table["2027-01-01"]], ["Fajr", "Jummah 1", "Jummah 2", "Asr", "Maghrib", "Isha"])
+        self.assertEqual(table["2027-01-02"][0], ["Fajr", "06:26", "06:45", False])
+        j = u.build(days, fixed, date(2027, 1, 1), jummah_only=True)
+        self.assertEqual((j.count("BEGIN:VEVENT"), j.count("SUMMARY:Jummah")), (10, 10))
 if __name__ == "__main__": unittest.main()

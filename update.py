@@ -4,7 +4,7 @@
 python3 update.py            read the website (what GitHub runs every day)
 python3 update.py --offline  use the saved copies in data/
 If the website is down or looks wrong, that month's saved copy in data/ is used
-and the run is marked failed so GitHub emails the owner. Odd-looking jama'ah times are published as "(to confirm)".
+and the run is marked failed so GitHub emails the owner. Odd-looking Jama'ah times are published as "(to confirm)".
 """
 import calendar, json, re, sys, time, urllib.request
 from datetime import date, datetime, timedelta
@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 # ---------- SETTINGS TO CHECK WITH THE MOSQUE ----------
 CAL_NAME = "EMCA Prayer Times"
-CAL_COLOUR = "#42ABB5"                # Apple Calendar uses this; Google and Outlook pick their own
+CAL_COLOUR = "#07B0BC"                # Apple Calendar uses this; Google and Outlook pick their own
 CAL_DESC = "Unofficial. Times from emca.org.uk. Check with the mosque for changes."
 # Jummah: (khutbah starts, prayer starts roughly). "" = prayer time not known.
 JUMMAH_WINTER = [("12:15", "12:45"), ("13:00", "13:30")]
@@ -23,7 +23,7 @@ JUMMAH_SUMMER = []                   # clocks-forward months: not known yet
 # the website shows that year's Ramadan times.
 RAMADAN = [(date(2027, 2, 8), date(2027, 3, 9)), (date(2028, 1, 28), date(2028, 2, 26))]
 RAMADAN_CONFIRMED = set()            # e.g. {2027}
-# The site's Isha jama'ah jumps in mid-February, close to when Ramadan 2026 began.
+# The site's Isha Jama'ah jumps in mid-February, close to when Ramadan 2026 began.
 ISHA_TO_CONFIRM = (date(2027, 2, 14), date(2027, 3, 28))
 DAYS_AHEAD = 60
 RETRY_WAIT = 20                      # seconds between tries if the website is slow
@@ -166,7 +166,7 @@ def fix_clocks(rows, year, month):
 
 
 def odd_jamaah(rows):
-    """Days where a jama'ah is far from both neighbours: probably a typo."""
+    """Days where a Jama'ah is far from both neighbours: probably a typo."""
     odd = set()
     for d in rows:
         near = [rows[n] for n in (d - 1, d + 1) if n in rows]
@@ -256,10 +256,12 @@ def event(day, key, at, title, desc, stamp, length=15):
             "TRANSP:TRANSPARENT", "END:VEVENT"]
 
 
-def build(days, fixed, today):
+def build(days, fixed, today, jummah_only=False, table=None):
+    """The calendar text. If table is given, fill it with what the web page shows."""
+    name_ = CAL_NAME.replace("Prayer", "Jummah") if jummah_only else CAL_NAME
     stamp = f"{today:%Y%m%d}T000000Z"
     out = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//EMCA prayer calendar//EN",
-           "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{esc(CAL_NAME)}",
+           "CALSCALE:GREGORIAN", "METHOD:PUBLISH", f"X-WR-CALNAME:{esc(name_)}",
            f"X-APPLE-CALENDAR-COLOR:{CAL_COLOUR}",
            f"X-WR-CALDESC:{esc(CAL_DESC)}",
            "X-WR-TIMEZONE:Europe/London", "REFRESH-INTERVAL;VALUE=DURATION:PT12H",
@@ -272,7 +274,12 @@ def build(days, fixed, today):
         if day in fixed:
             note += "\nAdjusted because the website's table does not fit this date; check with the mosque."
         note += "\nUnofficial. Source: emca.org.uk"
+        shown = []
+        if table is not None:
+            table[str(day)] = shown
         for key, name in NAMES:
+            if jummah_only and not (key == "dhuhr" and day.weekday() == 4):
+                continue
             begins = f"{name} begins {hhmm(r[key])}"
             if key == "fajr":
                 begins += f"\nSunrise {hhmm(r['sunrise'])}"
@@ -285,14 +292,17 @@ def build(days, fixed, today):
                         text += f"Prayer starts at roughly {prayer}\n"
                     out += event(day, f"jummah{i}", mins(khutbah), f"Jummah {i} khutbah{tag}",
                                  text + begins + note, stamp, 45)
+                    shown.append([f"Jummah {i}", hhmm(r[key]), khutbah, bool(tag)])
                 if not times:
                     out += event(day, "jummah1", r["dhuhr"], "Jummah (check time with mosque)",
                                  begins + note, stamp)
+                    shown.append(["Jummah", hhmm(r[key]), "", True])
                 continue
             unsure = key in r["odd"] or (key == "isha" and day.year not in RAMADAN_CONFIRMED
                                          and ISHA_TO_CONFIRM[0] <= day <= ISHA_TO_CONFIRM[1])
             mark = tag or (" (to confirm)" if unsure else "")
-            out += event(day, key, r[key + "_j"], f"{name} jama'ah{mark}", begins + note, stamp)
+            out += event(day, key, r[key + "_j"], f"{name} Jama'ah{mark}", begins + note, stamp)
+            shown.append([name, hhmm(r[key]), hhmm(r[key + "_j"]), bool(mark)])
     return "\r\n".join(map(fold, out + ["END:VCALENDAR"])) + "\r\n"
 
 
@@ -315,7 +325,10 @@ def main(argv):
     days = {d: r for d, r in days.items() if today <= d <= end}
     if problem and len(days) < 14:
         raise ValueError(f"only {len(days)} good days. {problem}")
-    (ROOT / "docs" / "prayer.ics").write_bytes(build(days, fixed, today).encode())
+    table = {}
+    (ROOT / "docs" / "prayer.ics").write_bytes(build(days, fixed, today, table=table).encode())
+    (ROOT / "docs" / "jummah.ics").write_bytes(build(days, fixed, today, jummah_only=True).encode())
+    (ROOT / "docs" / "times.json").write_text(json.dumps(table, separators=(",", ":")) + "\n")
     print(f"Wrote {len(days)} days, {today} to {end}. Adjusted: {[str(d) for d in fixed]}")
     (ROOT / "docs" / "status.json").write_text(json.dumps(
         {"checked": datetime.now(UTC).isoformat(timespec="minutes"),
