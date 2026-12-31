@@ -9,15 +9,15 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: read
 concurrency:
   group: calendar
   cancel-in-progress: false
 jobs:
   update:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      result: ${{ steps.update.outcome }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -37,10 +37,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+  publish:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
       - name: Flag a failed update
-        if: steps.update.outcome == 'failure'
+        if: needs.update.outputs.result == 'failure'
         run: |
           echo "::error::The website could not be read properly. The last good calendar is still online."
           exit 1
