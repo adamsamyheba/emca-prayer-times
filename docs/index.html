@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EMCA Prayer Times</title>
+<style>
+body{font:17px/1.5 system-ui,sans-serif;max-width:32rem;margin:0 auto;padding:2rem 1.25rem;color:#1b2420;background:#fbfbf8}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 .5rem}h2{font-size:1.1rem;margin:2rem 0 .5rem}
+.b{display:block;width:100%;box-sizing:border-box;padding:.9rem 1rem;margin:.6rem 0;border:1px solid #1f6f77;border-radius:10px;color:#1f6f77;background:none;text-decoration:none;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+#apple{background:#1f6f77;color:#fff}.n{color:#56615b;font-size:.93rem}code{word-break:break-all}
+</style></head><body>
+<h1>EMCA Prayer Times</h1>
+<p>Jama'ah and Jummah times for Al-Nagashi Masjid. Subscribe once and they stay up to date in your calendar.</p>
+<p class="n"><strong>Unofficial test version.</strong> Not published by EMCA. Always check the mosque's own timetable.</p>
+<a class="b" id="apple">Apple Calendar</a>
+<a class="b" id="google">Google Calendar (use a computer)</a>
+<a class="b" id="outlook">Outlook.com</a>
+<button class="b" id="copy">Copy link for Yahoo and other apps</button>
+<p class="n" id="link"></p>
+<h2>Good to know</h2>
+<p class="n">On Android, open this page on a computer and add it to Google Calendar there. It then appears on your phone. In Yahoo Calendar, choose Follow Other Calendars and paste the link.</p>
+<p class="n">Changes can take a day or more to reach your calendar, so check with the mosque for last-minute changes.</p>
+<p class="n"><a href="prayer.ics" download>Download a fixed copy</a> (60 days, will not update).</p>
+<script>
+const u=new URL('prayer.ics',location.href).href,w=u.replace(/^https?:/,'webcal:'),e=encodeURIComponent,$=i=>document.getElementById(i);
+$('apple').href=w;
+$('google').href='https://calendar.google.com/calendar/r?cid='+e(w);
+$('outlook').href='https://outlook.live.com/calendar/0/addfromweb?url='+e(u)+'&name='+e('EMCA Prayer Times');
+$('link').innerHTML='<code></code>';$('link').firstChild.textContent=u;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u);$('copy').textContent='Link copied'}catch(_){$('copy').textContent='Copy the link below'}};
+</script></body></html>

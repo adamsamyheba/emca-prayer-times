@@ -1,5 +1,3 @@
-# EMCA-Masjid-Al-Najashi-Prayer-Times
-[Unofficial] prayer times calendar for EMCA (Al-Nagashi Masjid), London. Subscribe once in Apple, Google, Outlook or Yahoo Calendar for jama'ah and Jummah times that update from the mosque's website.
 # EMCA Prayer Times
 
 A free calendar subscription for jama'ah and Jummah times at Al-Nagashi Masjid (EMCA), London.
@@ -8,7 +6,7 @@ A free calendar subscription for jama'ah and Jummah times at Al-Nagashi Masjid (
 
 ## Subscribe
 
-Open https://adamsamyheba.github.io/emca-prayer-times/ and choose your calendar app. This link works once the first update has run.
+Open https://adamsamyheba.github.io/EMCA-Masjid-Al-Najashi-Prayer-Times/ and choose your calendar app. This link works once the first update has run.
 
 - **Apple Calendar:** tap the button on your iPhone or Mac.
 - **Google Calendar:** set it up on a computer, and it will then appear on your phone.
@@ -28,3 +26,7 @@ Times marked "(to confirm)" still need checking with the mosque. Summer Jummah t
 The calendar is designed to check https://emca.org.uk/prayer-time/ twice a day and update itself. If the website can't be read, the last good version stays online.
 
 Changes can take a day or more to reach your calendar, so check with the mosque for last-minute changes.
+
+## Settings
+
+Jummah times, Ramadan dates, the calendar name and its colour are at the top of `update.py`.
