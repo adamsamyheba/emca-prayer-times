@@ -6,7 +6,7 @@ A free calendar subscription for jama'ah and Jummah times at Al-Nagashi Masjid (
 
 ## Subscribe
 
-Open https://adamsamyheba.github.io/EMCA-Masjid-Al-Najashi-Prayer-Times/ and choose your calendar app. This link works once the first update has run.
+Open https://adamsamyheba.github.io/emca-prayer-times/ and choose your calendar app.
 
 - **Apple Calendar:** tap the button on your iPhone or Mac.
 - **Google Calendar:** set it up on a computer, and it will then appear on your phone.
