@@ -1,6 +1,6 @@
 # EMCA Prayer Times
 
-A free calendar subscription for Jama'ah and Jummah times at Al-Nagashi Masjid (EMCA), London.
+A free calendar subscription for adhan, Jama'ah and Jummah times at Al-Nagashi Masjid (EMCA), London.
 
 **Unofficial test version.** Not published by EMCA. Always check the mosque's own timetable.
 
@@ -17,7 +17,8 @@ Open https://adamsamyheba.github.io/emca-prayer-times/ and choose your calendar 
 
 Choose all prayers, or Jummah only.
 
-- Jama'ah times for all five daily prayers, with start times in the event notes
+- Adhan (start) times for all five daily prayers, with the Jama'ah time in the event title
+- The mosque's address, so you can tap for directions
 - Jummah 1: khutbah at 12:15, prayer at roughly 12:45
 - Jummah 2: khutbah at 13:00, prayer at roughly 13:30
 

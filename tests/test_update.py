@@ -65,4 +65,12 @@ class T(unittest.TestCase):
         self.assertEqual(table["2027-01-02"][0], ["Fajr", "06:26", "06:45", False])
         j = u.build(days, fixed, date(2027, 1, 1), jummah_only=True)
         self.assertEqual((j.count("BEGIN:VEVENT"), j.count("SUMMARY:Jummah")), (10, 10))
+    def test_adhan_events(self):
+        d1, f = u.load(2027, 1, True); d2, _ = u.load(2027, 2, True)
+        c = u.build(d1 | d2, f, date(2027, 1, 1)).replace("\r\n ", "").split("BEGIN:VEVENT")
+        one = lambda k: next(e for e in c if k in e)
+        self.assertIn("DTSTART:20270102T062600Z", one("UID:20270102-fajr@"))
+        self.assertIn("SUMMARY:Fajr Adhan (Jama'ah 06:45)", one("UID:20270102-fajr@"))
+        self.assertIn("DTSTART:20270101T121500Z", one("UID:20270101-jummah1@"))
+        self.assertIn("SUMMARY:Isha Adhan (Jama'ah to confirm)", one("UID:20270210-isha@"))
 if __name__ == "__main__": unittest.main()

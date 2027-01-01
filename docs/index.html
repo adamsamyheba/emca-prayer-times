@@ -3,9 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b5b58">
 <title>EMCA Prayer Times</title>
-<meta name="description" content="Jama'ah and Jummah times for Al-Nagashi Masjid (EMCA), in your calendar.">
+<meta name="description" content="Adhan, Jama'ah and Jummah times for Al-Nagashi Masjid (EMCA), in your calendar.">
 <meta property="og:title" content="EMCA Prayer Times">
-<meta property="og:description" content="Jama'ah and Jummah times for Al-Nagashi Masjid, in your calendar. Unofficial test version.">
+<meta property="og:description" content="Adhan, Jama'ah and Jummah times for Al-Nagashi Masjid, in your calendar. Unofficial test version.">
 <style>
 :root{--deep:#0b5b58;--teal:#07b0bc;--tint:#e3f6f7;--page:#f3fbfb;--ink:#0a2f2e;--soft:#47615f}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -45,12 +45,12 @@ footer{padding:1.5rem 0 3rem}
 </style></head><body>
 <header><div class="in">
 <h1>EMCA Prayer Times in your calendar</h1>
-<p>Jama'ah and Jummah times for Al-Nagashi Masjid. Subscribe once and they update from the mosque's website.</p>
+<p>Adhan, Jama'ah and Jummah times for Al-Nagashi Masjid. Subscribe once and they update from the mosque's website.</p>
 </div></header>
 <main class="in">
 <section id="today" hidden>
 <p id="day"></p>
-<table><thead><tr><th scope="col">Prayer</th><th scope="col">Begins</th><th scope="col">Jama'ah</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th scope="col">Prayer</th><th scope="col">Adhan</th><th scope="col">Jama'ah</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="n" id="note" hidden></p>
 </section>
 <p id="old" role="status" hidden></p>
@@ -72,11 +72,14 @@ footer{padding:1.5rem 0 3rem}
 
 <h2>Common questions</h2>
 <details><summary>Will it clutter my calendar?</summary><p>It's added as a separate calendar, so you can hide it whenever you like. If you only want Fridays, choose Jummah only.</p></details>
+<details><summary>Which time is each event set to?</summary><p>The adhan, which is when the prayer begins. The Jama'ah time is in the event title. Jummah events start with the khutbah.</p></details>
 <details><summary>What happens when the times change?</summary><p>The website is checked twice a day. Your calendar app decides when to refresh, which can take a day or more. Check with the mosque for last-minute changes.</p></details>
-<details><summary>What does "(to confirm)" mean?</summary><p>That time still needs checking with the mosque, for example during Ramadan.</p></details>
+<details><summary>What does "(to confirm)" mean?</summary><p>The Jama'ah or Jummah time still needs checking with the mosque, for example during Ramadan.</p></details>
 <details><summary>Will it remind me before each prayer?</summary><p>No, reminders aren't included. Some calendar apps let you add your own.</p></details>
 <details><summary>How do I add it to Yahoo?</summary><p>Copy the link, open Yahoo Calendar on a computer, choose Follow Other Calendars and paste it in.</p></details>
 <details><summary>How do I remove it?</summary><p>Unsubscribe or delete the calendar called EMCA Prayer Times (or EMCA Jummah Times) in your calendar app. Your other events aren't affected.</p></details>
+<h2>Find the mosque</h2>
+<p>283-291 Wandsworth Road, London SW8 2ND<br><a href="https://www.google.com/maps/search/?api=1&amp;query=283-291+Wandsworth+Road+London+SW8+2ND">Get directions</a></p>
 <footer class="n"><span id="checked"></span> Times from <a href="https://emca.org.uk/prayer-time/">emca.org.uk</a>. It's free, and there's nothing to download.</footer>
 </main>
 <script>
@@ -108,7 +111,7 @@ function today(){
   const n=name==='Today'?rows.findIndex(r=>at(r)>=hm):0;
   $('rows').replaceChildren(...rows.map((r,i)=>{
     const t=document.createElement('tr');if(i===n)t.className='next';
-    [r[0],r[1],(r[2]||'Ask')+(r[3]?'*':'')].forEach((v,j)=>{const c=document.createElement(j?'td':'th');if(!j)c.scope='row';c.textContent=v;t.append(c)});return t}));
+    [r[0],r[1],r[3]&&!r[0].startsWith('Jummah')?'Ask*':(r[2]||'Ask')+(r[3]?'*':'')].forEach((v,j)=>{const c=document.createElement(j?'td':'th');if(!j)c.scope='row';c.textContent=v;t.append(c)});return t}));
   const m=[];if(rows.some(r=>r[0].startsWith('Jummah')&&r[2]))m.push('Jummah times are when the khutbah starts.');if(rows.some(r=>r[3]))m.push('* To confirm with the mosque.');
   $('note').textContent=m.join(' ');$('note').hidden=!m.length;
 }

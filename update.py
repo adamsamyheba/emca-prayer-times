@@ -15,6 +15,8 @@ from zoneinfo import ZoneInfo
 # ---------- SETTINGS TO CHECK WITH THE MOSQUE ----------
 CAL_NAME = "EMCA Prayer Times"
 CAL_COLOUR = "#07B0BC"                # Apple Calendar uses this; Google and Outlook pick their own
+EVENTS_AT = "adhan"                  # "adhan" (when the prayer begins) or "jamaah". Jummah is always the khutbah
+LOCATION = "EMCA, 283-291 Wandsworth Road, London SW8 2ND"   # "" to leave it out
 CAL_DESC = "Unofficial. Times from emca.org.uk. Check with the mosque for changes."
 # Jummah: (khutbah starts, prayer starts roughly). "" = prayer time not known.
 JUMMAH_WINTER = [("12:15", "12:45"), ("13:00", "13:30")]
@@ -253,6 +255,7 @@ def event(day, key, at, title, desc, stamp, length=15):
     return ["BEGIN:VEVENT", f"UID:{day:%Y%m%d}-{key}@emca-prayer-calendar",
             f"DTSTAMP:{stamp}", f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{esc(title)}", f"DESCRIPTION:{esc(desc)}",
+            *([f"LOCATION:{esc(LOCATION)}"] if LOCATION else []),
             "TRANSP:TRANSPARENT", "END:VEVENT"]
 
 
@@ -301,7 +304,15 @@ def build(days, fixed, today, jummah_only=False, table=None):
             unsure = key in r["odd"] or (key == "isha" and day.year not in RAMADAN_CONFIRMED
                                          and ISHA_TO_CONFIRM[0] <= day <= ISHA_TO_CONFIRM[1])
             mark = tag or (" (to confirm)" if unsure else "")
-            out += event(day, key, r[key + "_j"], f"{name} Jama'ah{mark}", begins + note, stamp)
+            jamaah = hhmm(r[key + "_j"])
+            if EVENTS_AT == "adhan":
+                # An unconfirmed Jama'ah time stays out of the title.
+                title = f"{name} Adhan (Jama'ah {'to confirm' if mark else jamaah})"
+                text = (f"Usual Jama'ah {jamaah}, not confirmed for this date" if mark
+                        else f"Jama'ah {jamaah}")
+                out += event(day, key, r[key], title, f"{begins}\n{text}{note}", stamp)
+            else:
+                out += event(day, key, r[key + "_j"], f"{name} Jama'ah{mark}", begins + note, stamp)
             shown.append([name, hhmm(r[key]), hhmm(r[key + "_j"]), bool(mark)])
     return "\r\n".join(map(fold, out + ["END:VCALENDAR"])) + "\r\n"
 
