@@ -31,6 +31,7 @@ legend{padding:0;margin-bottom:.5rem}
 label{display:flex;align-items:center;gap:.6rem;min-height:52px;padding:.5rem .9rem;border:1px solid #9cc5c3;border-radius:10px;background:#fff;cursor:pointer}
 label:has(:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);font-weight:650}
 input{accent-color:var(--deep);width:1.15rem;height:1.15rem;margin:0}
+#maps{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}#geo{grid-column:1/-1;background:var(--deep);color:#fff}
 #apps{display:flex;flex-direction:column;gap:.6rem}
 .b{display:block;width:100%;padding:.85rem 1rem;border:1px solid var(--deep);border-radius:10px;color:var(--deep);background:#fff;text-decoration:none;font:inherit;font-weight:650;text-align:left;cursor:pointer}
 .b small{display:block;font-size:.88rem;font-weight:400}
@@ -72,14 +73,21 @@ footer{padding:1.5rem 0 3rem}
 
 <h2>Common questions</h2>
 <details><summary>Will it clutter my calendar?</summary><p>It's added as a separate calendar, so you can hide it whenever you like. If you only want Fridays, choose Jummah only.</p></details>
-<details><summary>Which time is each event set to?</summary><p>The adhan, which is when the prayer begins. The Jama'ah time is in the event title. Jummah events start with the khutbah.</p></details>
+<details><summary>Which time is each event set to?</summary><p>The adhan, which is when the prayer begins. Open the event to see the Jama'ah time. Jummah events start with the khutbah.</p></details>
 <details><summary>What happens when the times change?</summary><p>The website is checked twice a day. Your calendar app decides when to refresh, which can take a day or more. Check with the mosque for last-minute changes.</p></details>
 <details><summary>What does "(to confirm)" mean?</summary><p>The Jama'ah or Jummah time still needs checking with the mosque, for example during Ramadan.</p></details>
 <details><summary>Will it remind me before each prayer?</summary><p>No, reminders aren't included. Some calendar apps let you add your own.</p></details>
 <details><summary>How do I add it to Yahoo?</summary><p>Copy the link, open Yahoo Calendar on a computer, choose Follow Other Calendars and paste it in.</p></details>
 <details><summary>How do I remove it?</summary><p>Unsubscribe or delete the calendar called EMCA Prayer Times (or EMCA Jummah Times) in your calendar app. Your other events aren't affected.</p></details>
-<h2>Find the mosque</h2>
-<p>283-291 Wandsworth Road, London SW8 2ND<br><a href="https://www.google.com/maps/search/?api=1&amp;query=283-291+Wandsworth+Road+London+SW8+2ND">Get directions</a></p>
+<h2 id="directions">Directions to the mosque</h2>
+<p>283-291 Wandsworth Road,<br>London SW8 2ND</p>
+<div id="maps">
+<a class="b" id="geo" href="geo:51.477812,-0.129335?q=283-291+Wandsworth+Road+London+SW8+2ND" hidden>Open in my maps app</a>
+<a class="b" href="https://maps.apple.com/?daddr=283-291+Wandsworth+Road,+London+SW8+2ND" id="amap">Apple Maps</a>
+<a class="b" href="https://www.google.com/maps/dir/?api=1&amp;destination=283-291+Wandsworth+Road,+London+SW8+2ND">Google Maps</a>
+<a class="b" href="https://citymapper.com/directions?endcoord=51.477812%2C-0.129335&amp;endname=EMCA&amp;endaddress=283-291%20Wandsworth%20Road%2C%20London%20SW8%202ND">Citymapper</a>
+<a class="b" href="https://waze.com/ul?ll=51.477812%2C-0.129335&amp;navigate=yes">Waze</a>
+</div>
 <footer class="n"><span id="checked"></span> Times from <a href="https://emca.org.uk/prayer-time/">emca.org.uk</a>. It's free, and there's nothing to download.</footer>
 </main>
 <script>
@@ -94,7 +102,7 @@ function links(){
 document.querySelectorAll('[name=feed]').forEach(x=>x.onchange=links);links();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('link').textContent);$('ct').textContent='Link copied'}catch(_){$('ct').textContent='Copy the link below'}};
 const main=i=>{document.querySelector('.main').classList.remove('main');$(i).classList.add('main')},ua=navigator.userAgent;
-if(/Android/.test(ua)){$('android').hidden=false;main('google')}else if(/Windows|CrOS|Linux/.test(ua))main('google');
+if(/Android/.test(ua)){$('android').hidden=false;$('geo').hidden=false;$('amap').hidden=true;main('google')}else if(/Windows|CrOS|Linux/.test(ua))main('google');
 
 const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 const lon=(d,o)=>new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',...o}).format(d);
@@ -115,7 +123,7 @@ function today(){
   const m=[];if(rows.some(r=>r[0].startsWith('Jummah')&&r[2]))m.push('Jummah times are when the khutbah starts.');if(rows.some(r=>r[3]))m.push('* To confirm with the mosque.');
   $('note').textContent=m.join(' ');$('note').hidden=!m.length;
 }
-get('times.json').then(t=>{all=t;today();setInterval(today,60000)}).catch(()=>{});
+get('times.json').then(t=>{all=t;today();if(location.hash==='#directions')$('directions').scrollIntoView();setInterval(today,60000)}).catch(()=>{});
 get('status.json').then(s=>{
   const t=new Date(s.checked);
   $('checked').textContent='Last checked '+lon(t,{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+'.';

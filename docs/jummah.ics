@@ -17,8 +17,13 @@ DTSTART:20270101T121500Z
 DTEND:20270101T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:09\nUnofficial. Source: emca.org.uk
+ egins 12:09\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -28,8 +33,13 @@ DTSTART:20270101T130000Z
 DTEND:20270101T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:09\nUnofficial. Source: emca.org.uk
+ egins 12:09\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -39,8 +49,13 @@ DTSTART:20270108T121500Z
 DTEND:20270108T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:12\nUnofficial. Source: emca.org.uk
+ egins 12:12\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -50,8 +65,13 @@ DTSTART:20270108T130000Z
 DTEND:20270108T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:12\nUnofficial. Source: emca.org.uk
+ egins 12:12\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -61,8 +81,13 @@ DTSTART:20270115T121500Z
 DTEND:20270115T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:15\nUnofficial. Source: emca.org.uk
+ egins 12:15\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -72,8 +97,13 @@ DTSTART:20270115T130000Z
 DTEND:20270115T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:15\nUnofficial. Source: emca.org.uk
+ egins 12:15\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -83,8 +113,13 @@ DTSTART:20270122T121500Z
 DTEND:20270122T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:17\nUnofficial. Source: emca.org.uk
+ egins 12:17\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -94,8 +129,13 @@ DTSTART:20270122T130000Z
 DTEND:20270122T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:17\nUnofficial. Source: emca.org.uk
+ egins 12:17\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -105,8 +145,13 @@ DTSTART:20270129T121500Z
 DTEND:20270129T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:19\nUnofficial. Source: emca.org.uk
+ egins 12:19\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -116,8 +161,13 @@ DTSTART:20270129T130000Z
 DTEND:20270129T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:19\nUnofficial. Source: emca.org.uk
+ egins 12:19\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -127,8 +177,13 @@ DTSTART:20270205T121500Z
 DTEND:20270205T130000Z
 SUMMARY:Jummah 1 khutbah
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:20\nUnofficial. Source: emca.org.uk
+ egins 12:20\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -138,8 +193,13 @@ DTSTART:20270205T130000Z
 DTEND:20270205T134500Z
 SUMMARY:Jummah 2 khutbah
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:20\nUnofficial. Source: emca.org.uk
+ egins 12:20\nDirections: https://adamsamyheba.github.io/emca-prayer-time
+ s/#directions\nUnofficial. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -149,9 +209,14 @@ DTSTART:20270212T121500Z
 DTEND:20270212T130000Z
 SUMMARY:Jummah 1 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:20\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:20\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -161,9 +226,14 @@ DTSTART:20270212T130000Z
 DTEND:20270212T134500Z
 SUMMARY:Jummah 2 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:20\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:20\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -173,9 +243,14 @@ DTSTART:20270219T121500Z
 DTEND:20270219T130000Z
 SUMMARY:Jummah 1 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -185,9 +260,14 @@ DTSTART:20270219T130000Z
 DTEND:20270219T134500Z
 SUMMARY:Jummah 2 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -197,9 +277,14 @@ DTSTART:20270226T121500Z
 DTEND:20270226T130000Z
 SUMMARY:Jummah 1 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 12:15\nPrayer starts at roughly 12:45\nDhuhr b
- egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -209,9 +294,14 @@ DTSTART:20270226T130000Z
 DTEND:20270226T134500Z
 SUMMARY:Jummah 2 khutbah (to confirm)
 DESCRIPTION:Khutbah starts 13:00\nPrayer starts at roughly 13:30\nDhuhr b
- egins 12:19\nRamadan times not yet confirmed by the mosque.\nUnofficial.
-  Source: emca.org.uk
+ egins 12:19\nRamadan times not yet confirmed by the mosque.\nDirections:
+  https://adamsamyheba.github.io/emca-prayer-times/#directions\nUnofficia
+ l. Source: emca.org.uk
 LOCATION:EMCA\, 283-291 Wandsworth Road\, London SW8 2ND
+GEO:51.477812;-0.129335
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="EMCA, 283-291 Wandsworth
+  Road, London SW8 2ND";X-APPLE-RADIUS=70;X-TITLE="EMCA, 283-291 Wandswor
+ th Road, London SW8 2ND":geo:51.477812,-0.129335
 TRANSP:TRANSPARENT
 END:VEVENT
 END:VCALENDAR

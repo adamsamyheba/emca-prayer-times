@@ -17,6 +17,8 @@ CAL_NAME = "EMCA Prayer Times"
 CAL_COLOUR = "#07B0BC"                # Apple Calendar uses this; Google and Outlook pick their own
 EVENTS_AT = "adhan"                  # "adhan" (when the prayer begins) or "jamaah". Jummah is always the khutbah
 LOCATION = "EMCA, 283-291 Wandsworth Road, London SW8 2ND"   # "" to leave it out
+GEO = ("51.477812", "-0.129335")      # map pin for the address above
+DIRECTIONS = "https://adamsamyheba.github.io/emca-prayer-times/#directions"
 CAL_DESC = "Unofficial. Times from emca.org.uk. Check with the mosque for changes."
 # Jummah: (khutbah starts, prayer starts roughly). "" = prayer time not known.
 JUMMAH_WINTER = [("12:15", "12:45"), ("13:00", "13:30")]
@@ -249,13 +251,22 @@ def fold(line):
     return "\r\n".join(out + [cur.decode()])
 
 
+def place():
+    """Address, map pin and the map card Apple Calendar shows."""
+    if not LOCATION:
+        return []
+    return [f"LOCATION:{esc(LOCATION)}", f"GEO:{GEO[0]};{GEO[1]}",
+            f'X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="{LOCATION}";'
+            f'X-APPLE-RADIUS=70;X-TITLE="{LOCATION}":geo:{GEO[0]},{GEO[1]}']
+
+
 def event(day, key, at, title, desc, stamp, length=15):
     start = datetime(day.year, day.month, day.day, at // 60, at % 60, tzinfo=LONDON).astimezone(UTC)
     end = start + timedelta(minutes=length)
     return ["BEGIN:VEVENT", f"UID:{day:%Y%m%d}-{key}@emca-prayer-calendar",
             f"DTSTAMP:{stamp}", f"DTSTART:{start:%Y%m%dT%H%M%SZ}", f"DTEND:{end:%Y%m%dT%H%M%SZ}",
             f"SUMMARY:{esc(title)}", f"DESCRIPTION:{esc(desc)}",
-            *([f"LOCATION:{esc(LOCATION)}"] if LOCATION else []),
+            *place(),
             "TRANSP:TRANSPARENT", "END:VEVENT"]
 
 
@@ -276,6 +287,8 @@ def build(days, fixed, today, jummah_only=False, table=None):
         note = "\nRamadan times not yet confirmed by the mosque." if ramadan else ""
         if day in fixed:
             note += "\nAdjusted because the website's table does not fit this date; check with the mosque."
+        if LOCATION:
+            note += f"\nDirections: {DIRECTIONS}"
         note += "\nUnofficial. Source: emca.org.uk"
         shown = []
         if table is not None:
@@ -306,11 +319,9 @@ def build(days, fixed, today, jummah_only=False, table=None):
             mark = tag or (" (to confirm)" if unsure else "")
             jamaah = hhmm(r[key + "_j"])
             if EVENTS_AT == "adhan":
-                # An unconfirmed Jama'ah time stays out of the title.
-                title = f"{name} Adhan (Jama'ah {'to confirm' if mark else jamaah})"
                 text = (f"Usual Jama'ah {jamaah}, not confirmed for this date" if mark
                         else f"Jama'ah {jamaah}")
-                out += event(day, key, r[key], title, f"{begins}\n{text}{note}", stamp)
+                out += event(day, key, r[key], name, f"{text}\n{begins}{note}", stamp)
             else:
                 out += event(day, key, r[key + "_j"], f"{name} Jama'ah{mark}", begins + note, stamp)
             shown.append([name, hhmm(r[key]), hhmm(r[key + "_j"]), bool(mark)])
