@@ -20,8 +20,12 @@ LOCATION = "EMCA, 283-291 Wandsworth Road, London SW8 2ND"   # "" to leave it ou
 GEO = ("51.477812", "-0.129335")      # map pin for the address above
 DIRECTIONS = "https://adamsamyheba.github.io/emca-prayer-times/#directions"
 CAL_DESC = "Unofficial. Times from emca.org.uk. Check with the mosque for changes."
-# Jummah: (khutbah starts, prayer starts roughly). "" = prayer time not known.
-JUMMAH_WINTER = [("12:15", "12:45"), ("13:00", "13:30")]
+# Jummah: (khutbah starts, prayer starts). "" = prayer time not known.
+# Prayer times are from the mosque's January 2027 timetable.
+JUMMAH_WINTER = [("12:15", "12:30"), ("13:00", "13:15")]
+# Jama'ah times from the mosque's printed timetable, used instead of the website
+# where the two differ: (first day, last day, prayer, time).
+CORRECTIONS = [(date(2027, 1, 17), date(2027, 1, 31), "dhuhr", "12:30")]
 JUMMAH_SUMMER = []                   # clocks-forward months: not known yet
 # Expected Ramadan dates (moon-dependent). Add a year to RAMADAN_CONFIRMED once
 # the website shows that year's Ramadan times.
@@ -233,6 +237,9 @@ def load(year, month, offline, problems=None):
     check(rows, year, month)
     for d, r in rows.items():
         r["odd"] = {k for n, k in odd if n == d}
+        for first, last, prayer, at in CORRECTIONS:
+            if first <= date(year, month, d) <= last:
+                r[prayer + "_j"] = mins(at)
     return {date(year, month, d): r for d, r in rows.items()}, fixed
 
 
@@ -305,7 +312,7 @@ def build(days, fixed, today, jummah_only=False, table=None):
                 for i, (khutbah, prayer) in enumerate(times, 1):
                     text = f"Khutbah starts {khutbah}\n"
                     if prayer:
-                        text += f"Prayer starts at roughly {prayer}\n"
+                        text += f"Prayer starts {prayer}\n"
                     out += event(day, f"jummah{i}", mins(khutbah), f"Jummah {i} khutbah{tag}",
                                  text + begins + note, stamp, 45)
                     shown.append([f"Jummah {i}", hhmm(r[key]), khutbah, bool(tag)])

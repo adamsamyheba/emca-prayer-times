@@ -19,8 +19,8 @@ Choose all prayers, or Jummah only.
 
 - Adhan (start) times for all five daily prayers, with the Jama'ah time in the event notes
 - The mosque's address, with directions in the maps app you choose
-- Jummah 1: khutbah at 12:15, prayer at roughly 12:45
-- Jummah 2: khutbah at 13:00, prayer at roughly 13:30
+- Jummah 1: khutbah at 12:15, prayer at 12:30
+- Jummah 2: khutbah at 13:00, prayer at 13:15
 
 Times marked "(to confirm)" still need checking with the mosque. Summer Jummah times are not confirmed yet.
 

@@ -74,4 +74,7 @@ class T(unittest.TestCase):
         self.assertIn("Jama'ah 06:45", one("UID:20270102-fajr@"))
         self.assertIn("DTSTART:20270101T121500Z", one("UID:20270101-jummah1@"))
         self.assertIn("not confirmed for this date", one("UID:20270210-isha@"))
+    def test_printed_timetable_corrections(self):
+        d, _ = u.load(2027, 1, True)
+        self.assertEqual({r["dhuhr_j"] for r in d.values()}, {u.mins("12:30")})
 if __name__ == "__main__": unittest.main()
